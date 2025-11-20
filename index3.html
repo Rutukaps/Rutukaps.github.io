@@ -5,6 +5,185 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>My Portfolio</title>
 
+  <!-- ---------- Simple, clean CSS (embedded) ---------- -->
+  <style>
+    :root{
+      --bg: #fbfbfd;
+      --card: #ffffff;
+      --muted: #6b6b7a;
+      --accent: #0f6cff;
+      --accent-2: #05a081;
+      --shadow: 0 8px 24px rgba(15, 108, 255, 0.06);
+      --radius: 12px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+                   Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#f7f9ff 0%,var(--bg) 100%);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+      font-size:16px;
+      line-height:1.45;
+    }
+
+    /* Page container */
+    .site {
+      width:100%;
+      max-width:1100px;
+      background:transparent;
+    }
+
+    /* Header / Nav */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:20px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo {
+      width:48px;
+      height:48px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      box-shadow: var(--shadow);
+    }
+    nav{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:8px;
+      font-weight:600;
+    }
+    nav a:hover{color:var(--accent)}
+
+    .cta {
+      background:var(--accent);
+      color:white;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow: 0 8px 22px rgba(15,108,255,0.12);
+    }
+
+    /* Hero */
+    .hero{
+      display:flex;
+      gap:28px;
+      align-items:center;
+      margin-bottom:22px;
+    }
+    .intro{
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+      border-radius: var(--radius);
+      padding:28px;
+      box-shadow: var(--shadow);
+      flex:1;
+    }
+    .intro h1{
+      margin:0 0 6px 0;
+      font-size:28px;
+    }
+    .intro p{
+      margin:0 0 16px 0;
+      color:var(--muted);
+    }
+    .profile{
+      width:140px;
+      min-width:140px;
+      height:140px;
+      border-radius:16px;
+      background:linear-gradient(180deg,#fff,#f3f6ff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: var(--shadow);
+      flex-shrink:0;
+    }
+    .profile img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+
+    /* Grid for projects + contact */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+      margin-bottom:28px;
+    }
+
+    /* Projects list */
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+      gap:16px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:16px;
+      box-shadow: 0 6px 18px rgba(14,20,40,0.06);
+      transition:transform .18s ease, box-shadow .18s ease;
+      min-height:120px;
+    }
+    .card:hover{transform: translateY(-6px); box-shadow: 0 14px 34px rgba(12,20,60,0.08);}
+    .card h3{margin:0 0 6px 0;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Sidebar (contact) */
+    .sidebar{
+      background:var(--card);
+      border-radius:12px;
+      padding:16px;
+      box-shadow: 0 6px 18px rgba(14,20,40,0.04);
+      height:fit-content;
+    }
+    .sidebar h4{margin:0 0 8px 0}
+    .field{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+    input[type="text"], input[type="email"], textarea{
+      padding:10px;border-radius:8px;border:1px solid #e6e7ef;font-size:14px;
+      outline:none;
+    }
+    textarea{min-height:110px;resize:vertical;padding-top:10px}
+    button.primary{
+      background:var(--accent);
+      color:white;padding:10px 12px;border-radius:10px;border:0;font-weight:700;
+      cursor:pointer;
+    }
+    button.primary:active{transform:translateY(1px)}
+
+    /* Footer */
+    footer{color:var(--muted); font-size:14px; margin-top:6px; text-align:center}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr}
+      .hero{flex-direction:column; align-items:flex-start}
+      .profile{width:100%;height:160px}
+    }
+  </style>
 </head>
 <body>
   <div class="site" id="site">
@@ -97,4 +276,111 @@
     </footer>
   </div>
 
-  
+  <!-- ---------- JavaScript (embedded) ---------- -->
+  <script>
+    // ---------- Simple sample projects (edit or replace) ----------
+    const sampleProjects = [
+      {
+        title: "Restaurant Landing Page",
+        desc: "Responsive landing page with menu, gallery, and mobile-friendly layout.",
+        demo: "#",
+        tags: ["HTML","CSS","Responsive"]
+      },
+      {
+        title: "To-Do App",
+        desc: "Vanilla JS to-do list with add, mark complete, and delete features.",
+        demo: "#",
+        tags: ["JavaScript","LocalStorage"]
+      },
+      {
+        title: "Portfolio Site",
+        desc: "This portfolio demo (single-file) — clean and lightweight.",
+        demo: "#",
+        tags: ["HTML","CSS","JS"]
+      }
+    ];
+
+    // Render project cards
+    const cardsEl = document.getElementById('cards');
+    function renderProjects(list){
+      cardsEl.innerHTML = '';
+      list.forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `
+          <h3>${escapeHtml(p.title)}</h3>
+          <p>${escapeHtml(p.desc)}</p>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+            ${p.tags.map(t => `<span style="font-size:12px;padding:6px 8px;border-radius:8px;border:1px solid #eef2ff;color:#0f6cff">${escapeHtml(t)}</span>`).join('')}
+          </div>
+        `;
+        cardsEl.appendChild(el);
+      });
+    }
+
+    // Escape to avoid accidental HTML injection
+    function escapeHtml(s){
+      return String(s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m] });
+    }
+
+    renderProjects(sampleProjects);
+
+    // ---------- Contact form behaviour (front-end only) ----------
+    const contactForm = document.getElementById('contactForm');
+    const btnSend = document.getElementById('sendBtn');
+    const btnClear = document.getElementById('clearBtn');
+    const statusEl = document.getElementById('status');
+
+    btnSend.addEventListener('click', () => {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      // Simple validation
+      if (!name || !email || !message) {
+        statusEl.textContent = 'Please fill all fields.';
+        return;
+      }
+      if (!/^\S+@\S+\.\S+$/.test(email)) {
+        statusEl.textContent = 'Please enter a valid email.';
+        return;
+      }
+
+      // Simulate sending (no backend) — show preview + instructions to the user
+      statusEl.style.color = '#0b6cff';
+      statusEl.textContent = 'Message ready to send. (This demo has no backend.)';
+
+      // Show content in console so user can copy & send manually
+      console.log('--- Contact Form Submission ---');
+      console.log('Name:', name);
+      console.log('Email:', email);
+      console.log('Message:', message);
+      console.log('-------------------------------');
+
+      // Clear input after a small delay (for UX)
+      setTimeout(() => {
+        contactForm.reset();
+        statusEl.style.color = 'var(--muted)';
+      }, 900);
+    });
+
+    btnClear.addEventListener('click', () => {
+      contactForm.reset();
+      statusEl.textContent = '';
+    });
+
+    // ---------- Put site URL in footer (helps when hosted) ----------
+    (function setSiteUrl(){
+      const user = location.hostname.split('.')[0] || '';
+      const el = document.getElementById('siteUrl');
+      if (user) el.textContent = `https://${user}.github.io`;
+      else el.textContent = 'https://<yourusername>.github.io';
+    })();
+
+    // ---------- Small accessibility: focus outline on keyboard nav ----------
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+  </script>
+</body>
+</html>
